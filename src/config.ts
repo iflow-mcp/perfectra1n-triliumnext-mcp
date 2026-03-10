@@ -155,7 +155,8 @@ export function loadConfig(args: string[] = process.argv.slice(2)): Config | nul
     file.httpPort ??
     3000;
 
-  if (!triliumToken) {
+  // 允许测试模式使用空token
+  if (!triliumToken && !process.env.MCP_TEST_MODE) {
     console.error('Error: Trilium ETAPI token is required.');
     console.error('Provide it via --token, TRILIUM_TOKEN environment variable, or config file.');
     process.exit(1);
@@ -163,7 +164,7 @@ export function loadConfig(args: string[] = process.argv.slice(2)): Config | nul
 
   return {
     triliumUrl,
-    triliumToken,
+    triliumToken: triliumToken || 'test-token',
     transport,
     httpPort,
   };

@@ -1,11 +1,11 @@
 {
-  "name": "triliumnext-mcp",
+  "name": "@iflow-mcp/perfectra1n-triliumnext-mcp",
   "version": "1.0.0",
   "description": "MCP server for TriliumNext note-taking application",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
-    "triliumnext-mcp": "dist/index.js"
+    "iflow-mcp-perfectra1n-triliumnext-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",
